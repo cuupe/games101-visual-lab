@@ -16,10 +16,16 @@ import {deepImagingAnimation} from './deep-imaging-animation.js';
 import {deepTransport} from './deep-transport.js';
 import {foundationImplementation} from './deep-foundation-implementation.js';
 
+import {earlyStudies} from './studies-early.js';
+import {middleStudies} from './studies-middle.js';
+import {lateStudies} from './studies-late.js';
+
+const studies={...earlyStudies,...middleStudies,...lateStudies};
 export const course={...foundations,...rasterization,...geometry,...raytracing,...appearance,...imaging,...animation};
 const dives={...derivations,...middleDerivations,...advancedDerivations};
 const details={...deepFoundations,...deepRasterization,...deepGeometry,...deepTransport,...deepImagingAnimation};
 for(const [id,unit] of Object.entries(course)){
+ unit.study=studies[id];
  unit.quiz.push(...extraQuestions[id]);
  unit.derivation=dives[id];
  if(details[id]?.length!==unit.sections.length)throw new Error(`第 ${id} 讲缺少逐点详解`);
@@ -37,5 +43,8 @@ export const courseStats=Object.values(course).reduce((stats,unit)=>({
  derivationSteps:stats.derivationSteps+unit.derivation.steps.length,
 }),{sections:0,examples:0,questions:0,checkpoints:0,experiments:0,derivationSteps:0});
 export function searchableCourseText(unit){
- return [unit.title,...unit.sections.flatMap(s=>[s.title,...s.paragraphs,...s.detail.reasoning,...s.detail.example,s.detail.pitfall,s.detail.question,s.detail.answer])].join(' ');
+ const {study}=unit;
+ return [unit.title,study.title,study.question,...study.steps.flatMap(s=>[s.title,s.text]),study.test,study.answer,
+  study.challenge.title,study.challenge.goal,study.challenge.inspect,study.challenge.explain,
+  ...unit.experiments.map(task=>task.title),...unit.sections.flatMap(s=>[s.title,...s.paragraphs,...s.detail.reasoning,...s.detail.example,s.detail.pitfall,s.detail.question,s.detail.answer])].join(' ');
 }

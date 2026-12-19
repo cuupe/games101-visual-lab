@@ -1,0 +1,65 @@
+.canvas-bottom span{color:#b7c6dc;background:#0b121bd9;border-radius:3px;padding:3px 5px}
+.canvas-bottom{left:8px;right:8px;bottom:6px}
+#panel-lab .lab-toolbar{scroll-margin-top:12px}
+@media(max-width:680px){.lesson-heading h1{font-size:23px;text-wrap:balance}}
+.supplemental-lab{scroll-margin:14px}
+.lab-toolbar,.lab-tools,.difference{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lab-toolbar{justify-content:space-between;margin:16px 0;scroll-margin-top:14px}
+.lab-toolbar h2{font-size:18px;line-height:1.6;font-weight:550}
+.lab-tools{gap:8px}
+.lab-tools button,.viewport-panel .panel-header button{padding:7px 11px;border:1px solid #324359;color:#bccde5;border-radius:4px;font-size:13px}
+.lab-tools .compare-button{color:#9fe5d1;border-color:#396b65;background:#132b2f}
+.lab-toolbar button:hover,.panel-header button:hover{border-color:#817bbf}
+.viewport-panel .panel-header button{padding:4px 10px}
+.viewport-panel .panel-header>div{gap:8px}
+.comparing{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.comparing .panel-header{font-weight:600;color:#bbb1ff}
+.comparing .viewport-panel:nth-child(2) .panel-header{color:var(--mint)}
+.comparing .canvas-stage{height:clamp(265px,28vw,480px);min-height:0;flex:none}
+.comparing .control-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.comparing .control-panel h2{margin:0}
+.comparing .control-panel .reset-button{grid-column:2;grid-row:1;font-size:12px;min-height:auto;background:transparent;color:#a7b7d0;padding:4px}
+.comparing .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:center;grid-column:1/-1;gap:18px 26px}
+.comparing .select-control{grid-column:auto}
+.comparing .live-result{margin:0;padding:13px 16px;background:#111b29;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px}
+.comparing .live-result>strong{font-size:21px}
+.live-result>small,.experiment-readout{font-size:12px;color:#a0b3ce;line-height:1.7}
+.comparing .live-result>small{margin:0;grid-column:1/-1}
+.comparing .matrix-scroll{grid-column:1/-1}
+.comparing .experiment-readout{flex-wrap:wrap}
+.compare-intro{margin:13px 0 16px}
+.compare-intro h3{color:#c6bbff;font-size:15px;font-weight:550}
+.compare-intro p,.comparison-guide p,.lab-hint{line-height:1.9;color:#b7c6dc;font-size:15px;margin:6px 0}
+.difference{font-size:13px;color:#b6c6dd}
+.difference span{padding:5px 10px;background:#152031;border-radius:4px;line-height:1.75}
+.difference b{color:#b8aaff;font-weight:500}
+.difference em{color:var(--mint);font-style:normal}
+.lab-hint{color:#9baec9;font-size:14px;margin-top:16px}
+.comparison-guide{margin:25px 0;padding:18px 21px 15px;background:#101c28;border-left:2px solid var(--mint)}
+.comparison-guide details{font-size:14px;line-height:2;margin-top:15px;border-top:1px solid #273950;padding-top:11px}
+.comparison-guide .eyebrow{font-size:15px}
+.insight-top>div{min-width:0;flex:1}
+#panel-lab .observation,#panel-lab .insight-top{display:flex;flex-wrap:wrap}
+#panel-lab .insight-equation{overflow:auto;max-width:100%}
+.viewport-panel .canvas-labels>span{max-width:97%}
+@media(max-width:960px){
+ .lab-layout.comparing{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .comparing .canvas-bottom span:first-child{display:none}
+}
+@media(max-width:760px){
+ .lab-toolbar{margin:10px 0;gap:8px}
+ .lab-toolbar h2{font-size:16px}
+ .lab-tools button{padding:7px 9px;font-size:12px}
+ .lab-layout,.lab-layout.comparing{grid-template-columns:minmax(0,1fr)}
+ .comparing .canvas-stage{height:clamp(220px,64vw,340px)}
+ .comparing .panel-header{padding:6px 12px;min-height:34px}
+ .comparing .live-result{padding:9px 12px}
+ .comparing .live-result strong{font-size:17px}
+ .comparing .canvas-bottom{bottom:4px}
+ .comparing .experiment-readout{padding-block:5px;min-height:0}
+ .comparing .controls{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+ .control-panel .controls .slider-control>div{flex-wrap:wrap;gap:4px}
+ .comparison-guide{padding:14px}
+ #panel-lab .insight-top{display:block}
+ .matrix{gap:4px 10px}
+}

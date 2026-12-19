@@ -1,0 +1,37 @@
+.optics-lab .optics-toolbar,
+.optics-toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.optics-lab .optics-toolbar {justify-content:space-between; margin:16px 0 10px}
+.optics-toolbar button {font-size:13px; min-height:34px}
+.optics-toolbar [aria-pressed] {
+  border: 1px solid #364963;
+  padding: 6px 11px;
+  border-radius: 4px;
+  color: #c3cee0;
+}
+.optics-toolbar [aria-pressed="true"] {color:#cec6ff; background:#302c52; border-color:var(--purple)}
+.optics-stage {position:relative; overflow:hidden; border-radius:4px; background:#09121e}
+.optics-stage canvas {display:block; width:100%; aspect-ratio:2; cursor:crosshair}
+.optics-stage canvas:focus-visible {outline-offset:-3px}
+.optics-probe {
+  position:absolute;
+  width:14px;
+  height:14px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  border:2px solid white;
+  border-radius:50%;
+  box-shadow:0 0 0 1px #0c1322, inset 0 0 0 1px #0c1322;
+}
+.optics-lab > small {display:block; margin-top:8px; color:#9eb3ce; font-size:12px; line-height:1.7}
+.optics-lab .analysis-controls > label {min-width:min(100%,180px)}
+.optics-lab .analysis-controls input {margin:0}
+.optics-lab .computed-answer {font-variant-numeric:tabular-nums}
+@media (max-width: 480px) {
+  .optics-toolbar [aria-pressed] {font-size:12px; padding-inline:6px}
+  .optics-lab .computed-answer {font-size:13px}
+}

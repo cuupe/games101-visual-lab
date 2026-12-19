@@ -4,16 +4,26 @@ import {gradeQuestion} from './quizGrading';
 export {gradeQuestion} from './quizGrading';
 
 const recordKey=id=>`games101-quiz-v2-${id}`;
-function readRecords(id){try{const records=JSON.parse(localStorage.getItem(recordKey(id))||'{}');return records&&typeof records==='object'&&!Array.isArray(records)?records:{};}catch{return {};}}
+function readRecords(id,questions){
+ try{
+  const records=JSON.parse(localStorage.getItem(recordKey(id))||'{}');
+  if(!records||typeof records!=='object'||Array.isArray(records))return {};
+  // Preserve legacy records, except for questions replaced at the same index.
+  const changed={5:0,17:0,18:0,20:2};
+  const replaced=questions.length-4+changed[id];
+  return Object.fromEntries(Object.entries(records).filter(([i,r])=>questions[i]&&r&&
+   (r.prompt?r.prompt===questions[i].question:Number(i)!==replaced)));
+ }catch{return {};}
+}
 export function QuizBank({lesson,unit,onTheory,onLab}){
- const [records,setRecords]=useState(()=>readRecords(lesson.id)),[index,setIndex]=useState(0),[mode,setMode]=useState('all');
+ const [records,setRecords]=useState(()=>readRecords(lesson.id,unit.quiz)),[index,setIndex]=useState(0),[mode,setMode]=useState('all');
  const [reviewIds,setReviewIds]=useState([]);
  const questions=unit.quiz;
  const filtered=mode==='all'?questions.map((q,i)=>i):reviewIds;
  const current=filtered.includes(index)?index:filtered[0];
  const question=questions[current],record=records[current]||{},answer=record.answer??'';
  useEffect(()=>{try{localStorage.setItem(recordKey(lesson.id),JSON.stringify(records));}catch{}},[records,lesson.id]);
- const update=patch=>setRecords(old=>({...old,[current]:{...old[current],...patch}}));
+ const update=patch=>setRecords(old=>({...old,[current]:{...old[current],prompt:question.question,...patch}}));
  const objective=questions.filter(q=>q.type!=='reflection').length;
  const correct=questions.filter((q,i)=>q.type!=='reflection'&&records[i]?.correct===true).length;
  const reflected=questions.filter((q,i)=>q.type==='reflection'&&records[i]?.reviewed).length;

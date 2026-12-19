@@ -1,0 +1,66 @@
+.mobile-contents{display:none}
+.case-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,46%);align-items:center;gap:22px;margin:10px 0 22px}
+.case-intro button{font-size:13px}
+.study-figure{min-width:0;margin:0;background:#0b1522;border:1px solid #283c51;border-radius:6px;padding:0 15px 11px}
+.study-figure svg{width:100%;display:block;font:12px 'Microsoft YaHei',sans-serif;fill:#d5e1f5;overflow:visible}
+.study-figure input{width:100%;margin:6px 0;accent-color:var(--mint);cursor:pointer}
+.study-figure figcaption{min-height:3.4em;font-size:12px;line-height:1.7;color:#aebfd7;font-variant-numeric:tabular-nums}
+.figure-controls{display:flex;align-items:center;gap:10px;font-size:13px}
+.figure-controls output{margin-left:auto;color:var(--mint)}
+.figure-controls button{font-size:12px;color:#b2a9fe;padding:4px}
+@media(min-width:761px) and (max-width:1130px),(max-width:680px){
+ .case-intro{grid-template-columns:minmax(0,1fr);gap:12px}
+ .case-intro .study-figure{width:100%;max-width:465px;justify-self:center}
+ .case-intro .case-question{margin-bottom:9px}
+ .case-intro .case-compare{padding:5px 0;background:none;border:0}
+}
+@media(max-width:760px){
+ .mobile-contents{display:flex;justify-content:space-between;width:100%;font-size:13px;color:#adbed6;margin:0 0 14px;padding:6px 0}
+ .mobile-contents span{color:var(--purple)}
+ .reader-toc:not(.expanded){display:none}
+}
+.reader-layout .reading-mode{padding-top:0}
+.reader-toc>button.case-link,.reader-toc>button.case-link span{color:var(--mint)}
+.case-study{padding:24px 0 20px;margin-top:18px;scroll-margin:14px;border-block:1px solid var(--border)}
+.case-study .eyebrow{margin:0}
+.case-study .reading-section-top a{color:#9eadc9}
+.case-study h2{margin:0 0 8px;font-size:clamp(21px,2vw,26px);font-weight:600}
+.case-study .case-question{color:#c5d1e7;line-height:1.85;margin:8px 0 20px}
+.case-steps{display:flex;gap:5px;border-bottom:1px solid #32425b;align-items:stretch}
+.case-steps button{padding:8px 10px;color:#99aac5;text-align:left;font-size:13px;line-height:1.6;border-bottom:2px solid transparent}
+.case-steps button span{margin-left:3px}
+.case-steps button[aria-pressed=true]{color:var(--mint);border-bottom-color:currentColor;background:#122729}
+.case-steps .show-all{margin-left:auto;white-space:nowrap;color:#bcb4ff}
+.case-step{padding:20px 0 4px;min-width:0}
+.case-step h3{font-size:18px;line-height:1.7;font-weight:550}
+.case-step h3 span{display:inline-block;font:13px ui-monospace,monospace;color:var(--mint);margin-right:14px}
+.case-step p{margin:8px 0 15px}
+.case-step .formula-math{border-left:2px solid #567b99;background:#101d2c;padding:12px 18px}
+.case-step .katex-display{margin:0}
+.case-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.case-actions button{font-size:13px;line-height:1.65}
+.case-next,.case-compare{padding:8px 14px;border-radius:4px}
+.case-next{background:var(--mint);color:#0e2930;font-weight:600}
+.case-compare{margin-left:auto;color:#c3bcff;border:1px solid #494771}
+.offline-tasks{margin:18px 0;font-size:14px}
+.offline-tasks summary,.comparison-guide summary{cursor:pointer;color:var(--purple)}
+.offline-tasks a{display:inline-block;margin:13px 18px 0 0}
+.course-article,.comparison-guide,.compare-intro,.guided-body,.quiz-card,.supplemental-lab{overflow-wrap:anywhere}
+.formula-inline>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin;padding:2px 0}
+@media(max-width:1200px){
+ .case-steps button span{display:none}
+ .case-steps button{padding:8px 15px}
+}
+@media(max-width:760px){
+ .reader-toc{padding-bottom:14px;margin-bottom:14px}
+ .reader-toc>.eyebrow{margin-bottom:0}
+ .case-study{padding:15px 0;margin-top:16px}
+ .case-study .eyebrow,.case-study .reading-section-top a{font-size:11px}
+ .case-steps button{min-width:34px;text-align:center;padding:8px}
+ .case-actions{gap:12px}
+ .case-actions .case-compare{margin-left:0}
+ .case-step .formula-math{padding:10px}
+}
+@media(forced-colors:active){
+ .case-steps button[aria-pressed=true],.tabs button.selected{outline:2px solid Highlight}
+}

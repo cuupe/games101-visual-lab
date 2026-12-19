@@ -1,0 +1,24 @@
+.cloth-view{position:relative;border:1px solid #2d415b;background-color:#081423;background-image:linear-gradient(#15253a 1px,transparent 1px),linear-gradient(90deg,#15253a 1px,transparent 1px);background-size:36px 36px;background-position:center}
+.cloth-view canvas{display:block;width:100%;height:clamp(264px,43vw,430px);cursor:crosshair}
+.cloth-error{position:absolute;inset:0;padding:20px;background:#101b29;color:#ffbd9a;display:grid;place-content:center;gap:12px;overflow:auto}
+.cloth-readouts,.cloth-actions,.cloth-key{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center}
+.cloth-readouts,.cloth-actions{font-size:14px;color:#b2c4df;margin:16px 0}
+.cloth-readouts{font-variant-numeric:tabular-nums}
+.cloth-readouts b{font-weight:500;color:var(--mint);white-space:nowrap}
+.cloth-actions{gap:10px}
+.cloth-actions button,.cloth-error button{min-height:40px;font-size:14px;padding:8px 14px;border-radius:4px}
+.cloth-actions button:not(.primary-button),.cloth-error button{background:#192637;border:1px solid #3d506d;color:#d7e1f2}
+.cloth-actions button:not(.primary-button):enabled:hover{background:#273b53;border-color:#839ac4}
+.cloth-actions label{display:flex;gap:7px;align-items:center;min-height:36px;margin-right:12px;cursor:pointer}
+.cloth-actions input{accent-color:var(--purple);width:16px;height:16px;margin:0}
+.cloth-key span:first-child{color:#7ebaff}
+.cloth-key span:nth-child(2){color:#6ee3be}
+.cloth-key span:last-child{color:#ffa773}
+.cloth-lab .cloth-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px 28px}
+.cloth-lab .cloth-controls>label{min-width:0}
+.cloth-controls input{min-height:24px;margin:0}
+.cloth-lab h3{margin:24px 0 0;font-weight:500;font-size:19px}
+.cloth-lab details{margin-top:16px;border-top:1px solid #2d415b;padding-top:16px}
+.cloth-lab summary{cursor:pointer;color:#c1bfff;font-size:15px;line-height:1.75}
+.cloth-lab summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.cloth-lab .formula-math{overflow:auto}
