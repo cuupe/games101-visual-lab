@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {course} from '../src/course/index.js';
 
-const manifest=JSON.parse(readFileSync(new URL('../public/illustrations/manifest.json',import.meta.url),'utf8'));
+const manifest=JSON.parse(readFileSync(new URL('../src/course/illustrations.json',import.meta.url),'utf8'));
 test('every knowledge point has a corresponding set of three image examples',()=>{
  let groups=0,images=0;
  assert.equal(Object.keys(manifest.lectures).length,22);

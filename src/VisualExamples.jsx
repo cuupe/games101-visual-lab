@@ -1,5 +1,5 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
-import manifest from '../public/illustrations/manifest.json';
+import manifest from './course/illustrations.json';
 import './visuals.css';
 
 export const illustrationStats={images:manifest.images,groups:manifest.groups};

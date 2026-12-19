@@ -1,7 +1,7 @@
 import React,{lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {lessons,groups,courseUrl,lectureUrl} from './lessons';
-import homework from '../public/homework/manifest.json';
+import homework from './course/homework.json';
 import 'katex/dist/katex.min.css';
 import './style.css';
 import './learning.css';

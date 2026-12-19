@@ -33,5 +33,5 @@ for(const [id,unit] of Object.entries(course)){
   return {section:unit.sections[sectionIndex].title,focus:group.focus,panels};
  })};
 }
-writeChanged(resolve(destination,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+writeChanged(resolve(root,'src/course/illustrations.json'),JSON.stringify(manifest,null,2)+'\n');
 console.log('Generated '+manifest.images+' SVG illustrations for '+manifest.groups+' knowledge points in '+Object.keys(manifest.lectures).length+' lectures.');

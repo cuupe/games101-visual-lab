@@ -65,5 +65,5 @@ node scripts/check-site.cjs
 ## 资料来源
 
 - [闫令琪老师的官方课程主页及 22 讲课件](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html)。`src/course/sources.json` 记录各 PDF 的网址、物理页数与校验值。网页链接原讲义，专题推演和实验属于独立编写的扩展。
-- [GAMES 官方论坛](https://games-cn.org/forums/)。`public/homework/manifest.json` 仅保留作业公告链接、原包地址和校验值。
+- [GAMES 官方论坛](https://games-cn.org/forums/)。`src/course/homework.json` 仅保留作业公告链接、原包地址和校验值。
 - [KaTeX](https://katex.org/)、React 和 Vite 的许可见对应依赖包。课件及官方作业的权利归原作者。本网站为独立学习辅助项目。
